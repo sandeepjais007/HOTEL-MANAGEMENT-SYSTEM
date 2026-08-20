@@ -1,123 +1,201 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hotel Management System</title>
+
+    <title>Dashboard - HMS</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        .card h2 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: #666;
+        }
+
+        .welcome {
+            background: white;
+            padding: 25px;
+            margin-top: 25px;
+            border-radius: 10px;
+        }
+
+    </style>
+
 </head>
+
 
 <body>
 
-    <div class="sidebar">
-        <h2>🏨 SANDEEP HOTEL</h2>
 
-        <a href="index.html" class="active">📊 Dashboard</a>
-        <a href="rooms.html">🛏️ Rooms</a>
-        <a href="guests.html">👥 Guests</a>
-        <a href="bookings.html">📅 Bookings</a>
-        <a href="payments.html">💰 Payments</a>
-        <a href="reports.html">📈 Reports</a>
+<!-- SIDEBAR -->
 
-        <div class="logout">
-            <a href="index.html">🚪 Logout</a>
-        </div>
+<div class="sidebar">
+
+    <h2>🏨 SANDEEP HOTEL</h2>
+
+    <a href="index.html" class="active">
+        📊 Dashboard
+    </a>
+
+    <a href="rooms.html">
+        🛏️ Rooms
+    </a>
+
+    <a href="guests.html">
+        👥 Guests
+    </a>
+
+    <a href="bookings.html">
+        📅 Bookings
+    </a>
+
+    <a href="payments.html">
+        💰 Payments
+    </a>
+
+    <a href="reports.html">
+        📈 Reports
+    </a>
+
+    <div class="logout">
+
+        <a href="index.html">
+            🚪 Logout
+        </a>
+
     </div>
 
-    <div class="main">
+</div>
 
-        <div class="topbar">
-            <div>
-                <h1>Dashboard</h1>
-                <p>Welcome to Hotel Management System</p>
-            </div>
 
-            <button class="admin">👤 Admin</button>
-        </div>
+<!-- MAIN -->
 
-        <div class="cards">
+<div class="main">
 
-            <div class="card">
-                <div class="icon">🛏️</div>
-                <div>
-                    <h3>25</h3>
-                    <p>Total Rooms</p>
-                </div>
-            </div>
+    <div class="topbar">
 
-            <div class="card">
-                <div class="icon">👥</div>
-                <div>
-                    <h3>48</h3>
-                    <p>Total Guests</p>
-                </div>
-            </div>
+        <div>
 
-            <div class="card">
-                <div class="icon">📅</div>
-                <div>
-                    <h3>12</h3>
-                    <p>Bookings</p>
-                </div>
-            </div>
+            <h1>Dashboard</h1>
 
-            <div class="card">
-                <div class="icon">💰</div>
-                <div>
-                    <h3>₹45,000</h3>
-                    <p>Total Revenue</p>
-                </div>
-            </div>
-
-        </div>
-
-        <div class="content">
-
-            <div class="panel">
-                <h2>Recent Bookings</h2>
-
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Guest</th>
-                            <th>Room</th>
-                            <th>Check-in</th>
-                            <th>Check-out</th>
-                            <th>Status</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr>
-                            <td>Rahul Sharma</td>
-                            <td>101</td>
-                            <td>20 Aug 2026</td>
-                            <td>22 Aug 2026</td>
-                            <td><span class="status">Confirmed</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>Priya Singh</td>
-                            <td>205</td>
-                            <td>21 Aug 2026</td>
-                            <td>24 Aug 2026</td>
-                            <td><span class="status">Confirmed</span></td>
-                        </tr>
-
-                        <tr>
-                            <td>Aman Verma</td>
-                            <td>302</td>
-                            <td>22 Aug 2026</td>
-                            <td>25 Aug 2026</td>
-                            <td><span class="status">Pending</span></td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <p>Hotel Management System</p>
 
         </div>
 
     </div>
+
+
+    <!-- CARDS -->
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h2 id="rooms">4</h2>
+
+            <p>Total Rooms</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2 id="guests">0</h2>
+
+            <p>Total Guests</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2 id="bookings">0</h2>
+
+            <p>Total Bookings</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h2 id="revenue">₹0</h2>
+
+            <p>Total Revenue</p>
+
+        </div>
+
+    </div>
+
+
+    <!-- WELCOME -->
+
+    <div class="welcome">
+
+        <h2>Welcome to Hotel Management System</h2>
+
+        <br>
+
+        <p>
+            Use the menu to manage rooms, guests,
+            bookings, payments and reports.
+        </p>
+
+    </div>
+
+</div>
+
+
+<script>
+
+let guests =
+    JSON.parse(localStorage.getItem("guests")) || [];
+
+let bookings =
+    JSON.parse(localStorage.getItem("bookings")) || [];
+
+
+let revenue = 0;
+
+
+for (let i = 0; i < bookings.length; i++) {
+
+    revenue += Number(bookings[i].amount);
+
+}
+
+
+document.getElementById("guests").innerText =
+    guests.length;
+
+
+document.getElementById("bookings").innerText =
+    bookings.length;
+
+
+document.getElementById("revenue").innerText =
+    "₹" + revenue;
+
+</script>
+
 
 </body>
+
 </html>

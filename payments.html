@@ -1,111 +1,160 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Payments - Hotel Management System</title>
+
+    <title>Payments - HMS</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .paid {
+            color: green;
+            background: #dcfce7;
+            padding: 5px 10px;
+            border-radius: 15px;
+        }
+
+    </style>
+
 </head>
 
 <body>
 
-    <div class="sidebar">
 
-        <h2>🏨 HMS</h2>
+<div class="sidebar">
 
-        <a href="index.html">📊 Dashboard</a>
-        <a href="rooms.html">🛏️ Rooms</a>
-        <a href="guests.html">👥 Guests</a>
-        <a href="bookings.html">📅 Bookings</a>
-        <a href="payments.html" class="active">💰 Payments</a>
-        <a href="reports.html">📄 Reports</a>
+    <h2>🏨 SANDEEP HOTEL</h2>
 
-        <div class="logout">
-            <a href="index.html">🚪 Logout</a>
+    <a href="index.html">📊 Dashboard</a>
+    <a href="rooms.html">🛏️ Rooms</a>
+    <a href="guests.html">👥 Guests</a>
+    <a href="bookings.html">📅 Bookings</a>
+    <a href="payments.html" class="active">💰 Payments</a>
+    <a href="reports.html">📈 Reports</a>
+
+    <div class="logout">
+        <a href="index.html">🚪 Logout</a>
+    </div>
+
+</div>
+
+
+<div class="main">
+
+    <div class="topbar">
+
+        <div>
+            <h1>Payments</h1>
+            <p>Manage payments</p>
         </div>
 
     </div>
 
 
-    <div class="main">
+    <div class="card">
 
-        <div class="topbar">
-            <div>
-                <h1>Payments</h1>
-                <p>Manage hotel payments</p>
-            </div>
+        <h2>Payment Details</h2>
 
-            <div>👤 Admin</div>
-        </div>
+        <br>
+
+        <table>
+
+            <thead>
+
+                <tr>
+                    <th>Guest</th>
+                    <th>Room</th>
+                    <th>Amount</th>
+                    <th>Payment Method</th>
+                    <th>Status</th>
+                </tr>
+
+            </thead>
 
 
-        <div class="page-header">
-            <h2>Payment Records</h2>
+            <tbody id="paymentTable"></tbody>
 
-            <button onclick="alert('Add Payment feature coming soon!')">
-                + Add Payment
-            </button>
-        </div>
-
-
-        <div class="table-container">
-
-            <table>
-
-                <thead>
-                    <tr>
-                        <th>Guest</th>
-                        <th>Room</th>
-                        <th>Amount</th>
-                        <th>Payment Date</th>
-                        <th>Method</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-
-                    <tr>
-                        <td>Rahul Sharma</td>
-                        <td>101</td>
-                        <td>₹3,000</td>
-                        <td>20 Aug 2026</td>
-                        <td>UPI</td>
-                        <td>
-                            <span class="status confirmed">Paid</span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>Priya Singh</td>
-                        <td>205</td>
-                        <td>₹6,000</td>
-                        <td>21 Aug 2026</td>
-                        <td>Card</td>
-                        <td>
-                            <span class="status confirmed">Paid</span>
-                        </td>
-                    </tr>
-
-                    <tr>
-                        <td>Aman Verma</td>
-                        <td>302</td>
-                        <td>₹15,000</td>
-                        <td>22 Aug 2026</td>
-                        <td>Cash</td>
-                        <td>
-                            <span class="status pending">Pending</span>
-                        </td>
-                    </tr>
-
-                </tbody>
-
-            </table>
-
-        </div>
+        </table>
 
     </div>
+
+</div>
+
+
+<script>
+
+function showPayments() {
+
+    let bookings =
+        JSON.parse(localStorage.getItem("bookings")) || [];
+
+    let table =
+        document.getElementById("paymentTable");
+
+    table.innerHTML = "";
+
+
+    if (bookings.length == 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="5">No payments found</td>
+            </tr>
+        `;
+
+        return;
+    }
+
+
+    for (let i = 0; i < bookings.length; i++) {
+
+        let b = bookings[i];
+
+        table.innerHTML += `
+            <tr>
+
+                <td>${b.guest}</td>
+
+                <td>${b.room}</td>
+
+                <td>₹${b.amount}</td>
+
+                <td>Cash</td>
+
+                <td>
+                    <span class="paid">
+                        Paid
+                    </span>
+                </td>
+
+            </tr>
+        `;
+    }
+}
+
+
+showPayments();
+
+</script>
 
 </body>
 </html>

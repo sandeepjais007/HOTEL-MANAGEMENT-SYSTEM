@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports - Hotel Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>🏨 HMS</h2>
+
+        <a href="index.html">📊 Dashboard</a>
+        <a href="rooms.html">🛏️ Rooms</a>
+        <a href="guests.html">👥 Guests</a>
+        <a href="bookings.html">📅 Bookings</a>
+        <a href="payments.html">💰 Payments</a>
+        <a href="reports.html" class="active">📄 Reports</a>
+
+        <div class="logout">
+            <a href="index.html">🚪 Logout</a>
+        </div>
+
+    </div>
+
+
+    <div class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Reports</h1>
+                <p>Hotel management reports</p>
+            </div>
+
+            <div>👤 Admin</div>
+        </div>
+
+
+        <div class="page-header">
+            <h2>Hotel Summary</h2>
+
+            <button onclick="window.print()">
+                🖨️ Print Report
+            </button>
+        </div>
+
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>25</h3>
+                <p>Total Rooms</p>
+            </div>
+
+            <div class="card">
+                <h3>48</h3>
+                <p>Total Guests</p>
+            </div>
+
+            <div class="card">
+                <h3>12</h3>
+                <p>Total Bookings</p>
+            </div>
+
+            <div class="card">
+                <h3>₹45,000</h3>
+                <p>Total Revenue</p>
+            </div>
+
+        </div>
+
+
+        <div class="table-container">
+
+            <h2>Booking Summary</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Bookings</th>
+                        <th>Guests</th>
+                        <th>Revenue</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>June 2026</td>
+                        <td>8</td>
+                        <td>25</td>
+                        <td>₹28,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>July 2026</td>
+                        <td>10</td>
+                        <td>32</td>
+                        <td>₹35,000</td>
+                    </tr>
+
+                    <tr>
+                        <td>August 2026</td>
+                        <td>12</td>
+                        <td>48</td>
+                        <td>₹45,000</td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

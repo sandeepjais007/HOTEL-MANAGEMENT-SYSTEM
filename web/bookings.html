@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bookings - Hotel Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <h2>🏨 HMS</h2>
+
+        <a href="index.html">📊 Dashboard</a>
+        <a href="rooms.html">🛏️ Rooms</a>
+        <a href="guests.html">👥 Guests</a>
+        <a href="bookings.html" class="active">📅 Bookings</a>
+        <a href="#">💰 Payments</a>
+        <a href="#">📄 Reports</a>
+
+        <div class="logout">
+            <a href="index.html">🚪 Logout</a>
+        </div>
+
+    </div>
+
+
+    <div class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>Bookings</h1>
+                <p>Manage hotel room bookings</p>
+            </div>
+
+            <div>
+                👤 Admin
+            </div>
+        </div>
+
+
+        <div class="page-header">
+            <h2>All Bookings</h2>
+
+            <button onclick="alert('Add Booking feature coming soon!')">
+                + Add Booking
+            </button>
+        </div>
+
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Guest</th>
+                        <th>Room</th>
+                        <th>Check-in</th>
+                        <th>Check-out</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Rahul Sharma</td>
+                        <td>101</td>
+                        <td>20 Aug 2026</td>
+                        <td>22 Aug 2026</td>
+                        <td>₹3,000</td>
+                        <td>
+                            <span class="status confirmed">
+                                Confirmed
+                            </span>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>Priya Singh</td>
+                        <td>205</td>
+                        <td>21 Aug 2026</td>
+                        <td>24 Aug 2026</td>
+                        <td>₹6,000</td>
+                        <td>
+                            <span class="status confirmed">
+                                Confirmed
+                            </span>
+                        </td>
+                    </tr>
+
+
+                    <tr>
+                        <td>Aman Verma</td>
+                        <td>302</td>
+                        <td>22 Aug 2026</td>
+                        <td>25 Aug 2026</td>
+                        <td>₹15,000</td>
+                        <td>
+                            <span class="status pending">
+                                Pending
+                            </span>
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

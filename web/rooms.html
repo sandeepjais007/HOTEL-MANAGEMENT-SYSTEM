@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rooms - Hotel Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ===== ROOMS PAGE ===== */
+
+        .add-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+
+        .add-btn:hover {
+            background: #2563eb;
+        }
+
+        .room-form {
+            display: none;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .room-form h2 {
+            margin-bottom: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-grid label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        .form-grid input,
+        .form-grid select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        .save-btn {
+            margin-top: 20px;
+            padding: 11px 20px;
+            background: #16a34a;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .cancel-btn {
+            margin-top: 20px;
+            padding: 11px 20px;
+            background: #ddd;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .room-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        .room-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.05);
+        }
+
+        .room-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+        }
+
+        .room-card p {
+            color: #777;
+            margin-bottom: 15px;
+        }
+
+        .room-card h3 {
+            margin-bottom: 20px;
+        }
+
+        .room-card small {
+            color: #777;
+            font-weight: normal;
+        }
+
+        .available,
+        .occupied,
+        .maintenance {
+            padding: 6px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+        }
+
+        .available {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .occupied {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        .maintenance {
+            background: #fef3c7;
+            color: #b45309;
+        }
+
+        .book-btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 7px;
+            background: #3b82f6;
+            color: white;
+            cursor: pointer;
+        }
+
+        .book-btn:hover {
+            background: #2563eb;
+        }
+
+        .disabled-btn {
+            width: 100%;
+            padding: 11px;
+            border: none;
+            border-radius: 7px;
+            background: #ddd;
+            color: #777;
+        }
+
+        @media (max-width: 900px) {
+
+            .room-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ===== SIDEBAR ===== -->
+
+    <div class="sidebar">
+
+        <h2>🏨 HMS</h2>
+
+        <a href="index.html">
+            📊 Dashboard
+        </a>
+
+        <a href="rooms.html" class="active">
+            🛏️ Rooms
+        </a>
+
+        <a href="guests.html">
+            👥 Guests
+        </a>
+
+        <a href="bookings.html">
+            📅 Bookings
+        </a>
+
+        <a href="payments.html">
+            💰 Payments
+        </a>
+
+        <a href="reports.html">
+            📈 Reports
+        </a>
+
+
+        <div class="logout">
+
+            <a href="index.html">
+                🚪 Logout
+            </a>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ===== MAIN CONTENT ===== -->
+
+    <div class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div>
+
+                <h1>Rooms</h1>
+
+                <p>
+                    Manage all hotel rooms
+                </p>
+
+            </div>
+
+
+            <button
+                class="add-btn"
+                onclick="openRoomForm()">
+
+                + Add Room
+
+            </button>
+
+        </div>
+
+
+
+        <!-- ===== ADD ROOM FORM ===== -->
+
+        <div
+            class="room-form"
+            id="roomForm">
+
+            <h2>
+                Add New Room
+            </h2>
+
+
+            <div class="form-grid">
+
+
+                <div>
+
+                    <label>
+                        Room Number
+                    </label>
+
+                    <input
+                        type="number"
+                        id="roomNumber"
+                        placeholder="Example: 105">
+
+                </div>
+
+
+
+                <div>
+
+                    <label>
+                        Room Type
+                    </label>
+
+                    <select id="roomType">
+
+                        <option>
+                            Single
+                        </option>
+
+                        <option>
+                            Double
+                        </option>
+
+                        <option>
+                            Deluxe
+                        </option>
+
+                        <option>
+                            Suite
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+
+                <div>
+
+                    <label>
+                        Price per Night
+                    </label>
+
+                    <input
+                        type="number"
+                        id="roomPrice"
+                        placeholder="Example: 2500">
+
+                </div>
+
+
+
+                <div>
+
+                    <label>
+                        Status
+                    </label>
+
+                    <select id="roomStatus">
+
+                        <option>
+                            Available
+                        </option>
+
+                        <option>
+                            Occupied
+                        </option>
+
+                        <option>
+                            Maintenance
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+            </div>
+
+
+            <button
+                class="save-btn"
+                onclick="addRoom()">
+
+                Save Room
+
+            </button>
+
+
+            <button
+                class="cancel-btn"
+                onclick="closeRoomForm()">
+
+                Cancel
+
+            </button>
+
+        </div>
+
+
+
+        <!-- ===== ROOMS ===== -->
+
+        <div
+            class="room-container"
+            id="roomContainer">
+
+
+
+            <!-- ROOM 101 -->
+
+            <div class="room-card">
+
+                <div class="room-top">
+
+                    <h2>
+                        Room 101
+                    </h2>
+
+                    <span class="available">
+                        Available
+                    </span>
+
+                </div>
+
+
+                <p>
+                    🛏️ Single Room
+                </p>
+
+
+                <h3>
+                    ₹1,500
+                    <small>
+                        / night
+                    </small>
+                </h3>
+
+
+                <button
+                    class="book-btn"
+                    onclick="bookRoom(101)">
+
+                    Book Room
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ROOM 102 -->
+
+            <div class="room-card">
+
+                <div class="room-top">
+
+                    <h2>
+                        Room 102
+                    </h2>
+
+                    <span class="occupied">
+                        Occupied
+                    </span>
+
+                </div>
+
+
+                <p>
+                    🛏️ Double Room
+                </p>
+
+
+                <h3>
+                    ₹2,000
+                    <small>
+                        / night
+                    </small>
+                </h3>
+
+
+                <button
+                    class="disabled-btn">
+
+                    Occupied
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ROOM 201 -->
+
+            <div class="room-card">
+
+                <div class="room-top">
+
+                    <h2>
+                        Room 201
+                    </h2>
+
+                    <span class="available">
+                        Available
+                    </span>
+
+                </div>
+
+
+                <p>
+                    🛏️ Deluxe Room
+                </p>
+
+
+                <h3>
+                    ₹3,000
+                    <small>
+                        / night
+                    </small>
+                </h3>
+
+
+                <button
+                    class="book-btn"
+                    onclick="bookRoom(201)">
+
+                    Book Room
+
+                </button>
+
+            </div>
+
+
+
+            <!-- ROOM 301 -->
+
+            <div class="room-card">
+
+                <div class="room-top">
+
+                    <h2>
+                        Room 301
+                    </h2>
+
+                    <span class="maintenance">
+                        Maintenance
+                    </span>
+
+                </div>
+
+
+                <p>
+                    🛏️ Suite
+                </p>
+
+
+                <h3>
+                    ₹5,000
+                    <small>
+                        / night
+                    </small>
+                </h3>
+
+
+                <button
+                    class="disabled-btn">
+
+                    Maintenance
+
+                </button>
+
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- ===== JAVASCRIPT ===== -->
+
+    <script>
+
+
+        // Open Add Room Form
+
+        function openRoomForm() {
+
+            document.getElementById("roomForm").style.display = "block";
+
+        }
+
+
+
+        // Close Add Room Form
+
+        function closeRoomForm() {
+
+            document.getElementById("roomForm").style.display = "none";
+
+        }
+
+
+
+        // Add New Room
+
+        function addRoom() {
+
+            let roomNumber =
+                document.getElementById("roomNumber").value;
+
+            let roomType =
+                document.getElementById("roomType").value;
+
+            let roomPrice =
+                document.getElementById("roomPrice").value;
+
+            let roomStatus =
+                document.getElementById("roomStatus").value;
+
+
+            if (
+                roomNumber === "" ||
+                roomPrice === ""
+            ) {
+
+                alert("Please enter room number and price.");
+
+                return;
+
+            }
+
+
+            let container =
+                document.getElementById("roomContainer");
+
+
+            let statusClass = "available";
+
+
+            if (roomStatus === "Occupied") {
+
+                statusClass = "occupied";
+
+            }
+
+
+            if (roomStatus === "Maintenance") {
+
+                statusClass = "maintenance";
+
+            }
+
+
+            let buttonHTML = "";
+
+
+            if (roomStatus === "Available") {
+
+                buttonHTML =
+                    `<button
+                        class="book-btn"
+                        onclick="bookRoom(${roomNumber})">
+
+                        Book Room
+
+                    </button>`;
+
+            }
+
+            else {
+
+                buttonHTML =
+                    `<button
+                        class="disabled-btn">
+
+                        ${roomStatus}
+
+                    </button>`;
+
+            }
+
+
+            let roomCard = document.createElement("div");
+
+            roomCard.className = "room-card";
+
+
+            roomCard.innerHTML = `
+
+                <div class="room-top">
+
+                    <h2>
+                        Room ${roomNumber}
+                    </h2>
+
+                    <span class="${statusClass}">
+                        ${roomStatus}
+                    </span>
+
+                </div>
+
+                <p>
+                    🛏️ ${roomType} Room
+                </p>
+
+                <h3>
+                    ₹${roomPrice}
+                    <small>/ night</small>
+                </h3>
+
+                ${buttonHTML}
+
+            `;
+
+
+            container.appendChild(roomCard);
+
+
+            alert(
+                "Room " +
+                roomNumber +
+                " added successfully!"
+            );
+
+
+            document.getElementById("roomNumber").value = "";
+
+            document.getElementById("roomPrice").value = "";
+
+
+            closeRoomForm();
+
+        }
+
+
+
+        // Book Room
+
+        function bookRoom(roomNumber) {
+
+
+            let guestName =
+                prompt("Enter guest name:");
+
+
+            if (!guestName) {
+
+                return;
+
+            }
+
+
+            let checkIn =
+                prompt(
+                    "Enter check-in date (DD-MM-YYYY):"
+                );
+
+
+            if (!checkIn) {
+
+                return;
+
+            }
+
+
+            let checkOut =
+                prompt(
+                    "Enter check-out date (DD-MM-YYYY):"
+                );
+
+
+            if (!checkOut) {
+
+                return;
+
+            }
+
+
+            alert(
+
+                "Room booked successfully! ✅\n\n" +
+
+                "Room: " +
+                roomNumber +
+
+                "\nGuest: " +
+                guestName +
+
+                "\nCheck-in: " +
+                checkIn +
+
+                "\nCheck-out: " +
+                checkOut
+
+            );
+
+        }
+
+
+    </script>
+
+
+</body>
+
+</html>

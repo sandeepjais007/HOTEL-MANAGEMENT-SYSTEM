@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guests - Hotel Management System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f5f6fa;
+            display: flex;
+        }
+
+        .sidebar {
+            width: 220px;
+            height: 100vh;
+            background: #101b36;
+            color: white;
+            padding: 25px 15px;
+            position: fixed;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+        }
+
+        .sidebar a:hover,
+        .sidebar .active {
+            background: #0798f0;
+        }
+
+        .logout {
+            position: absolute;
+            bottom: 30px;
+            width: 180px;
+        }
+
+        .main {
+            margin-left: 220px;
+            padding: 35px;
+            width: calc(100% - 220px);
+        }
+
+        h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: #777;
+            margin-bottom: 30px;
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .add-btn {
+            background: #0798f0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        th {
+            color: #666;
+        }
+
+        .status {
+            background: #d9f7df;
+            color: #218838;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">🏨 HMS</div>
+
+        <a href="index.html">📊 Dashboard</a>
+        <a href="rooms.html">🛏️ Rooms</a>
+        <a href="guests.html" class="active">👥 Guests</a>
+        <a href="bookings.html">📅 Bookings</a>
+        <a href="payments.html">💰 Payments</a>
+        <a href="reports.html">📈 Reports</a>
+
+        <a href="index.html" class="logout">🚪 Logout</a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="top">
+            <div>
+                <h1>Guests</h1>
+                <p class="subtitle">Manage hotel guests</p>
+            </div>
+
+            <button class="add-btn" onclick="addGuest()">
+                + Add Guest
+            </button>
+        </div>
+
+        <div class="card">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Guest Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Room</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    <tr>
+                        <td>Rahul Sharma</td>
+                        <td>9876543210</td>
+                        <td>rahul@gmail.com</td>
+                        <td>101</td>
+                        <td><span class="status">Active</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Priya Singh</td>
+                        <td>9876501234</td>
+                        <td>priya@gmail.com</td>
+                        <td>205</td>
+                        <td><span class="status">Active</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>Aman Verma</td>
+                        <td>9876512345</td>
+                        <td>aman@gmail.com</td>
+                        <td>302</td>
+                        <td><span class="status">Active</span></td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+    function addGuest() {
+
+        let name = prompt("Enter guest name:");
+        if (!name) return;
+
+        let phone = prompt("Enter phone number:");
+        if (!phone) return;
+
+        let email = prompt("Enter email:");
+        if (!email) return;
+
+        let room = prompt("Enter room number:");
+        if (!room) return;
+
+        let table = document.querySelector("tbody");
+
+        let row = table.insertRow();
+
+        row.innerHTML = `
+            <td>${name}</td>
+            <td>${phone}</td>
+            <td>${email}</td>
+            <td>${room}</td>
+            <td><span class="status">Active</span></td>
+        `;
+
+        alert("Guest added successfully!");
+    }
+</script>
+
+</body>
+</html>
